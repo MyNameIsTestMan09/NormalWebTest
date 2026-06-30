@@ -1,0 +1,65 @@
+:root{
+  --hud-bg: rgba(10,12,18,.62);
+  --hud-line: rgba(255,255,255,.14);
+  --ink: #f2f4f8;
+  --ink-dim: #9aa3b2;
+  --accent: #6df0c2;
+  --mono: ui-monospace, "SF Mono", "Roboto Mono", "DejaVu Sans Mono", Menlo, monospace;
+}
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; overflow:hidden; }
+body{
+  /* 背景色は法線エンコード結果でJSから書き換える。初期値は平置き＝手前向き法線 */
+  background:#8080ff;
+  font-family:var(--mono);
+  color:var(--ink);
+  transition: background-color .05s linear;
+}
+
+/* ── 開始オーバーレイ（iOSの許可取得はユーザー操作起点が必須） ── */
+#gate{
+  position:fixed; inset:0; z-index:30;
+  display:grid; place-items:center;
+  background:radial-gradient(120% 120% at 50% 30%, #14181f, #05070b);
+  text-align:center; padding:24px;
+}
+#gate h1{ font-size:13px; letter-spacing:.32em; font-weight:600; color:var(--ink-dim); text-transform:uppercase; }
+#gate p{ margin-top:14px; max-width:30ch; font-size:13px; line-height:1.7; color:var(--ink-dim); }
+#start{
+  margin-top:30px; padding:16px 30px;
+  font-family:var(--mono); font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+  color:#05070b; background:var(--accent); border:0; border-radius:2px;
+  cursor:pointer; transition:transform .12s ease, filter .12s ease;
+}
+#start:active{ transform:translateY(1px); filter:brightness(.92); }
+#gate small{ display:block; margin-top:18px; font-size:11px; color:#566; letter-spacing:.06em; }
+
+/* ── HUD ── */
+#hud{
+  position:fixed; left:14px; right:14px; bottom:14px; z-index:20;
+  display:flex; gap:14px; align-items:stretch; justify-content:space-between;
+  padding:14px 16px;
+  background:var(--hud-bg); border:1px solid var(--hud-line); border-radius:10px;
+  backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  opacity:0; transform:translateY(8px); transition:opacity .4s ease, transform .4s ease;
+}
+#hud.on{ opacity:1; transform:none; }
+
+.readout{ display:flex; flex-direction:column; gap:9px; flex:1 1 auto; min-width:0; }
+.row{ display:grid; grid-template-columns:42px 1fr; align-items:baseline; gap:10px; }
+.k{ font-size:10px; letter-spacing:.18em; color:var(--ink-dim); text-transform:uppercase; }
+.v{ font-size:13px; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.v b{ color:var(--accent); font-weight:600; }
+.swatch{ display:inline-block; width:.9em; height:.9em; vertical-align:-1px; border-radius:2px; border:1px solid rgba(255,255,255,.25); margin-right:8px; }
+
+/* 法線ギズモ：単位円上の点で法線の向きを表示（中心＝手前向き、縁＝水平） */
+.gizmo{ flex:0 0 auto; align-self:center; }
+.label{
+  position:fixed; top:14px; left:16px; z-index:20;
+  font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:rgba(255,255,255,.66);
+  text-shadow:0 1px 6px rgba(0,0,0,.5);
+}
+@media (max-width:460px){
+  #hud{ flex-direction:column; }
+  .gizmo{ align-self:flex-start; }
+}
